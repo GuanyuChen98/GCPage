@@ -1,104 +1,118 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ExpandableCard from "../components/ExpandableCard.astro";
+
+const bionicsLab = "Bionics Lab, University of California, Los Angeles, USA";
 ---
 
-<BaseLayout title = "Projects" sideBarActiveItemID="projects">
-  <div>
-    <div class="text-3xl w-full font-bold mb-5">Projects</div>
-  </div>
+<BaseLayout title="Projects" sideBarActiveItemID="projects">
+  <h1 class="mb-5 text-3xl font-bold">Projects</h1>
 
   <ExpandableCard
-    title="An Adaptive Control Based on Error-Aware Greedy Strategy for Upper-Limb Rehabilitation"
-    img=""
-    subtitle="Bionics Lab, University of California, Los Angeles, USA"
+    title="Self-Interactive Assist-as-Needed Control for Upper-Limb Rehabilitation"
+    subtitle={bionicsLab}
     desc={{
-      text: "A key challenge in rehabilitation is distinguishing slacking from limited capability. Estimating the minimal assistance required can mitigate this issue. If the robot provides less assistance than the historical minimum, the subject is deemed more capable, and the minimal assistance can be updated. Conversely, applying more effort than the minimal assistance suggests potential slacking. The present work makes the following contributions:",
-      points: [
-        "A greedy strategy based on error distribution across the workspace updates the minimal assistance estimate locally.",
-        "Adaptive law with an attraction term can mitigate the assistance increase and accelerate the reduction of the assistance to actively engage subjects.",
-        "Stability analysis shows an ultimate boundedness of error.",
-        "The proposed controller is demonstrated to have a better performance than a baseline adaptive controller."
-      ],
-      pdf: ""
+      background: "Upper-limb impairments can vary across joints. In a reaching exercise, one joint may need assistance while another can still contribute meaningful voluntary effort.",
+      motivation: "The goal was to let the user's less-impaired joint voluntarily contribute effort to movement at the more-impaired joint. The exoskeleton serves as a medium for this effort sharing, allowing the user to drive as much of the movement as possible without requiring a prior assessment of each joint's impairment level.",
+      method: "I pioneered self-interactive assist-as-needed (SIAAN) control. A projection-based constrained admittance controller creates a virtual tunnel that couples motion across joints. At the tunnel boundary, the constraint can resist the less-impaired joint and channel its voluntary effort to assist the more-impaired joint. If voluntary effort falls short of what the task requires, the controller adds virtual assistance at a single designated joint. That assistance can enter at either joint and reach the joint that needs it through the tunnel coupling. In the study, we applied it at the elbow, where it could also assist the shoulder indirectly. The controller adapts compliance from trial to trial.",
+      results: "In proof-of-concept experiments on the EXO-UL8 with simulated impairments, the controller produced the intended assistive and resistive torques and maintained stable motion. Across the simulated impairment conditions, overall agonist muscle activity measured by surface EMG increased by 28.79% to 135.96% relative to baseline controllers, while tracking performance was maintained. We also verified controller stability analytically.",
+      significance: "I pioneered a shift from a human–robot assistance paradigm to an inter-joint effort-sharing paradigm for multi-joint rehabilitation. The robot facilitates the transfer of voluntary effort from less-impaired to more-impaired joints, making the user's own effort a source of assistance and encouraging active participation with less robotic intervention.",
+      pdf: "/GCPage/A_Self-Interactive_Assist-as-Needed_Control_for_Upper_Limb_Rehabilitation.pdf",
     }}
-    url="#"
   />
   <div class="divider my-0"></div>
 
   <ExpandableCard
-    title="A Self-Interactive Assist-As-Needed Controller for Upper-Limb Rehabilitation"
-    img=""
-    subtitle="Bionics Lab, University of California, Los Angeles, USA"
+    title="Mode-Selective Assist-as-Needed Control in Synergy Space"
+    subtitle={bionicsLab}
     desc={{
-      text: "Joint interaction can help reduce robotic intervention, as the more capable joint can compensate for a more severely impaired joint. Meanwhile, the mildly impaired joint (i.e., the more capable one) can receive resistance while the severely impaired joint receives assistance, which promotes the recovery process. The present work makes the following contributions:",
-      points: [
-        "Investigation of self-interaction in multi-degree-of-freedom movements.",
-        "Design of virtual tunnels at the kinematic level.",
-        "Development of a projection-based constrained admittance controller.",
-        "Adaptive compliance adjustment to provide minimal assistance for capable joints and maximal assistance for impaired joints."
-      ],
-      pdf: ""
+      background: "Upper-limb tasks rely on coordinated motion across joints. Joint-space controllers describe individual joint angles, and task-space controllers describe the motion of the hand or another endpoint. Synergy space describes recurring patterns of coordination in the user's own movement.",
+      motivation: "A person can retain control of some coordination patterns while struggling with others. I wanted to target the patterns that need help and preserve the user's freedom to execute the patterns they can already control.",
+      method: "I pioneered a mode-selective assist-as-needed approach in synergy space for upper-limb rehabilitation. The controller expresses movement in subject-specific synergy coordinates and uses a virtual hypercube to define tolerance bounds for each mode. Those boundaries determine when assistance becomes active for a given mode.",
+      results: "The resulting controller can engage assistance for a mode that moves outside tolerance while keeping assistance inactive for modes that remain within tolerance. The project also formulates joint-space and task-space alternatives, giving the study a common set of control formulations for comparing where assistance acts.",
+      significance: "Selecting assistance by movement mode makes a person's patterns of coordination part of the control policy. It gives therapists and engineers a way to think about support in terms of coordinated motions that the user can practice and control.",
     }}
-    url="#"
+  />
+  <div class="divider my-0"></div>
+
+  <ExpandableCard
+    title="Dual-Level Error-Aware Greedy Adaptive Control for Upper-Limb Rehabilitation"
+    subtitle={bionicsLab}
+    desc={{
+      background: "The minimum assistance needed for a rehabilitation exercise can change with limb configuration and movement state. A controller that learns one assistance level for the entire workspace can miss those local differences.",
+      motivation: "Robot interaction forces mix voluntary effort with effects such as involuntary force bursts and reduced effort. I wanted the controller to update its estimate when the user demonstrates a change in capability while limiting updates driven by those confounding signals.",
+      method: "I developed a dual-level error-aware greedy controller with a Gaussian radial basis function network. It estimates minimum assistance locally and uses the distribution of tracking errors to guide updates. An attraction term in the adaptive law tempers increases in assistance and promotes its reduction when the user contributes more effort.",
+      results: "The controller learns a state-local assistance field and limits misleading updates associated with brief force bursts or reduced voluntary effort. The stability analysis establishes that tracking error is ultimately bounded. The project also evaluates the controller against a baseline adaptive controller.",
+      significance: "A local estimate lets the exoskeleton adjust support where the user needs it in the workspace. It also gives the controller a way to reduce support as the user's contribution increases.",
+    }}
+  />
+  <div class="divider my-0"></div>
+
+  <ExpandableCard
+    title="RBF Network Topology Restructuring for Robotic Rehabilitation"
+    subtitle={bionicsLab}
+    desc={{
+      background: "Radial basis function (RBF) networks can represent how the assistance a user needs varies across a robot's workspace. A rehabilitation exercise typically visits only part of that workspace, so some basis functions may contribute little to the task while still adding to online computation.",
+      motivation: "The goal was to focus computation on the region the user actually explores. Restructuring the network also had to retain the assistance field learned before the change so the adaptation could continue from that experience.",
+      method: "I helped develop a task-region-aware restructuring method that reallocates basis functions to the explored movement region. The method transfers the learned assistance field from the original topology to the new one when the network is restructured.",
+      results: "The restructured network retained the learned assistance field in the region of interest and reduced the online computation needed to evaluate it. This demonstrated that the topology could change while carrying forward the information already learned for the exercise.",
+      significance: "Reducing the computation devoted to unused regions makes adaptive assistance easier to run in real time. Field transfer also lets the controller carry its learned assistance forward when the exercise changes.",
+    }}
+  />
+  <div class="divider my-0"></div>
+
+  <ExpandableCard
+    title="Capture-Admissible Reference Governor for Safe Robot Motion"
+    subtitle={bionicsLab}
+    desc={{
+      background: "An admittance controller turns physical interaction forces into a reference motion. Near a geometric boundary, the robot's current speed and its acceleration and jerk limits determine how much room it needs to stop.",
+      motivation: "I wanted the robot to account for its stopping ability before issuing a reference near a boundary. The reference also needed to stay smooth as the controller accommodated several geometric constraints at once.",
+      method: "I developed a capture-admissible reference governor (CARG) for admittance-controlled exoskeletons and industrial manipulators. It computes minimum stopping distances under acceleration and jerk limits and uses an online jerk-level optimization to choose a reference motion that respects the constraints.",
+      results: "The governor uses stopping-distance constraints to enforce multiple geometric limits and generates a reference with continuous position, velocity, and acceleration. The method brings these requirements into one online reference calculation.",
+      significance: "The governor gives a robot a way to respond to physical input while accounting for the space needed to slow down near a boundary. This is relevant both to wearable rehabilitation devices and to industrial manipulators.",
+    }}
   />
   <div class="divider my-0"></div>
 
   <ExpandableCard
     title="Rigid Body Kinematics for Origami WaterBomb"
-    img=""
     subtitle="University of Pennsylvania, Philadelphia, USA"
-    desc = {{
-      text: "Origami patterns are essential in soft and reconfigurable robotics. While origami deformation has been studied extensively using finite element methods, kinematic-level analysis of rigid origami assemblies remains limited. We propose a chain-like assembly of rigid waterbomb units to construct revolved bodies, ensuring crease consistency, collision avoidance, axis existence, and seamless assembly. The formability of waterbomb units and resulting revolved bodies is investigated, highlighting design constraints and kinematic implications.",
-      points: [
-        "Chain-like assembly method for revolved bodies using rigid waterbomb units.",
-        "Ensures crease status consistency, collision avoidance, axis existence, and seamless assembly.",
-        "Exploration of formability with varying layer and column numbers.",
-        "Boundaries of layer and column numbers identified for feasible constructions.",
-        "Impact of aspect ratio and waterbomb configuration on revolved body formability."
-      ],
+    desc={{
+      background: "Rigid waterbomb units can be repeated to make foldable, three-dimensional structures. Each unit can fold locally, but a revolved body also requires adjacent layers to remain compatible and each layer to close around an axis.",
+      motivation: "We wanted to determine which combinations of layers, columns, and unit geometries actually form a closed body. This matters because adding more units can introduce collisions or a mismatch at the seam.",
+      method: "We built a chain-like, layer-by-layer kinematic model for six-crease waterbomb units. The model uses symmetry and a zero-thickness idealization and evaluates feasible fold angles, collisions, whether an axis of revolution exists, and whether the layer edges can meet.",
+      results: "The analysis mapped feasible combinations of layer and column counts and showed that adding columns does not necessarily allow more layers. Unit aspect ratio and the starting fold angles in the first layer also affected formability.",
+      significance: "The model gives designers a way to screen waterbomb geometries before building prototypes. It also makes the geometric constraints explicit for later kinematic modeling and control of origami robots.",
       pdf: "/GCPage/Kinematic_modeling_and_formability_analysis_of_revolved_bodies_formed_by_origami_waterbomb_units_based_on_a_chain-like_layer-building_method.pdf",
     }}
-    url="#"
   />
   <div class="divider my-0"></div>
 
-
   <ExpandableCard
     title="Bio-inspired Origami Swimmer"
-    img=""
-    subtitle="Sung Robotics Lab, University of Pennsylvania, Philadelphia, USA"
+    subtitle="GRASP Lab, University of Pennsylvania · 2021 to 2023"
     desc={{
-      text: "Origami robots offer advantages such as light weight, simple fabrication, and low cost. We designed an origami swimmer inspired by octopus locomotion, which propels itself by expanding to absorb water and then ejecting it. The work focuses on improving the actuation system, analyzing the dynamic response, and using computer vision to extract volumetric changes to study the drag coefficient under different volumes.",
-      points: [
-        "Design of an origami-inspired swimmer with octopus-like locomotion.",
-        "Improved actuation system for efficient propulsion.",
-        "Dynamic response analysis of the swimmer during motion.",
-        "Use of computer vision to quantify volumetric changes and study drag coefficient variations."
-      ],
+      background: "An octopus-inspired origami swimmer changes its shape and internal volume as it takes in and ejects water. Those shape changes drive propulsion and also change how the body experiences drag.",
+      motivation: "I wanted to make the swimmer more reliable and understand how much its geometry affects drag. In particular, the folds and ridges raised the question of how well a smooth shape can approximate an origami body.",
+      method: "I redesigned the actuation system and implemented control software. We used computer vision and constrained Delaunay geometry to estimate volume, and Reynolds-number scaling to study drag on physical samples in a wind tunnel. The drag study compared three origami patterns across six compression states against smooth ellipsoids.",
+      results: "The wind-tunnel study found that the drag coefficient rose from about 0.64 to 1.26 as the shape compressed from slender to oblate. Depending on the pattern, the origami bodies averaged 57% to 86% higher drag coefficients than smooth ellipsoids of matching size and aspect ratio.",
+      significance: "The measurements show why the fold geometry matters when estimating drag for a shape-changing swimmer. Accounting for that variation can inform the choice of fold pattern, body geometry, and actuation strategy.",
       pdf: "/GCPage/DRAG_COEFFICIENT_CHARACTERIZATION_OF_THE_ORIGAMI_MAGIC_BALL.pdf",
-      video: "/GCPage/Origami.mp4" 
+      video: "/GCPage/Origami.mp4",
     }}
-    url="#"
   />
   <div class="divider my-0"></div>
 
   <ExpandableCard
     title="Insulator Inspection Robot"
-    img=""
-    subtitle="Southwest Jiaotong University, Chengdu, China"
+    subtitle="Southwest Jiaotong University · 2019 to 2020"
     desc={{
-      text: "High-voltage tower insulator maintenance is inherently dangerous and labor-intensive, with low efficiency when performed manually. To address this, we designed an insulator inspection robot. The work includes mechanical design, kinematic and dynamic analysis, motion planning, and structural stress evaluation using Ansys, providing a safe and efficient alternative to manual operations.",
-      points: [
-        "Design of a high-voltage tower insulator inspection robot.",
-        "Kinematic and dynamic analysis of the robotic system.",
-        "Motion planning for safe and efficient operations.",
-        "Structural stress evaluation performed in Ansys."
-      ],
-      video: "/GCPage/InsulatorInspectionRobot.mp4" 
+      background: "High-voltage tower insulators need regular inspection. Reaching and traversing the insulator string makes manual inspection difficult and exposes workers to hazards.",
+      motivation: "The project aimed to put the measurement mechanism on a robot that could move along an insulator string. That required a mechanical design capable of maintaining contact during traversal and carrying the inspection mechanism.",
+      method: "I designed the mobile base, crawling mechanism, and measurement mechanism. I built kinematic and dynamic models to relate motor speed to locomotion and estimate contact forces and actuator torques. In ANSYS, I used finite element analysis to evaluate structural safety factors under different operating conditions.",
+      results: "The project produced an integrated mechanical design and model-based estimates of traversal speed, contact loads, and required motor torques. The structural analysis evaluated the design's safety factors across the operating cases considered.",
+      significance: "The models connect the robot's mechanical design to actuator sizing and motion planning. They provide a basis for deciding how an inspection robot could traverse the insulators and carry out measurements.",
+      video: "/GCPage/InsulatorInspectionRobot.mp4",
     }}
-    badge=""
   />
-  <div class="divider my-0"></div>
-
 </BaseLayout>

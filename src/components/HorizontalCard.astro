@@ -1,12 +1,14 @@
 ---
-const { title, img, desc, url, badge, tags, target = "_blank" } = Astro.props;
+const { title, img, desc, url, badge, tags, imageClass, imageSrcSet, imageSizes, expandDialogId, target = "_blank" } = Astro.props;
 import { Image } from "astro:assets";
 const tag_url = url ? url.split("/").slice(0, -1).join("/") + "/tag" : "";
 const hasUrl = url && url.trim() !== "" && url !== "#";
+const imageClasses = ["rounded-lg", imageClass ?? "max-w-full md:max-w-[13rem]"];
+const dialogId = hasUrl ? undefined : expandDialogId;
 ---
 
 <div
-  class="rounded-lg bg-base-100 hover:shadow-xl transition ease-in-out hover:scale-[102%]"
+  class="relative rounded-lg bg-base-100 hover:shadow-xl transition ease-in-out hover:scale-[102%]"
 >
   {hasUrl ? (
     <a href={url} target={target}>
@@ -14,11 +16,13 @@ const hasUrl = url && url.trim() !== "" && url !== "#";
         {img && (
           <Image
             src={img}
+            srcset={imageSrcSet}
+            sizes={imageSizes}
             width={750}
             height={422}
             format="webp"
             alt={title}
-            class="max-w-full md:max-w-[13rem] rounded-lg"
+            class:list={imageClasses}
           />
         )}
         <div class="grow w-full">
@@ -43,11 +47,13 @@ const hasUrl = url && url.trim() !== "" && url !== "#";
       {img && (
         <Image
           src={img}
+          srcset={imageSrcSet}
+          sizes={imageSizes}
           width={750}
           height={422}
           format="webp"
           alt={title}
-          class="max-w-full md:max-w-[13rem] rounded-lg"
+          class:list={imageClasses}
         />
       )}
       <div class="grow w-full">
@@ -67,4 +73,52 @@ const hasUrl = url && url.trim() !== "" && url !== "#";
       </div>
     </div>
   )}
+  {dialogId && (
+    <button
+      type="button"
+      data-expand-card
+      aria-label={`Expand ${title}`}
+      aria-haspopup="dialog"
+      aria-controls={dialogId}
+      class="absolute inset-0 cursor-pointer rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+    ></button>
+  )}
 </div>
+
+{dialogId && (
+  <dialog
+    id={dialogId}
+    data-card-dialog
+    aria-labelledby={`${dialogId}-title`}
+    class="m-auto max-h-[92dvh] w-[min(50rem,92vw)] max-w-none overflow-auto rounded-xl bg-base-100 p-0 text-base-content shadow-2xl backdrop:bg-black/75"
+  >
+    <div class="space-y-4 p-4 sm:p-6">
+      <div class="flex items-center justify-between gap-3">
+        <h2 id={`${dialogId}-title`} class="text-2xl font-bold sm:text-3xl">{title}</h2>
+        <form method="dialog">
+          <button type="submit" aria-label={`Close ${title}`} class="btn btn-circle btn-sm text-xl">×</button>
+        </form>
+      </div>
+      {img && (
+        <img src={img} alt={title} loading="lazy" class="mx-auto max-h-[60dvh] max-w-full rounded-lg object-contain" />
+      )}
+      <p class="text-lg leading-relaxed sm:text-xl">{desc}</p>
+    </div>
+  </dialog>
+)}
+
+<script>
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    if (target instanceof HTMLDialogElement && target.hasAttribute("data-card-dialog")) {
+      target.close();
+      return;
+    }
+
+    const dialogId = target.closest("[data-expand-card]")?.getAttribute("aria-controls");
+    const dialog = dialogId && document.getElementById(dialogId);
+    if (dialog instanceof HTMLDialogElement && !dialog.open) dialog.showModal();
+  });
+</script>

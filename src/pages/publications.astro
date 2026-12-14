@@ -1,35 +1,83 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HorizontalCardList from "../components/HorizontalCardList.astro";
+
+const manuscripts = [
+  {
+    title: "A Dual-Level Error-Aware Greedy Adaptive Controller for Upper-Limb Rehabilitation",
+    desc: "G. Chen et al. · IEEE/ASME Transactions on Mechatronics",
+  },
+  {
+    title: "Topology Restructuring of RBF Networks for Adaptive Robotic Rehabilitation Control",
+    desc: "D. Sun*, G. Chen*, et al. · IEEE Transactions on Medical Robotics and Bionics",
+  },
+  {
+    title: "A Mode-Selective Synergy-Space Controller for Assist-as-Needed Upper-Limb Rehabilitation",
+    desc: "G. Chen et al. · IEEE Robotics and Automation Letters",
+  },
+  {
+    title: "Repetitive Model Predictive Admittance Control for Robotic Body-Weight Support with Conflict-Aware Reference Adaptation",
+    desc: "X. Li, G. Chen, et al. · IEEE Robotics and Automation Letters",
+  },
+  {
+    title: "Robotic Body-Weight Support with Progressive Pelvic Mobility for Interaction Load Evaluation",
+    desc: "X. Li*, G. Chen*, et al. · IEEE International Conference on Rehabilitation Robotics",
+  },
+  {
+    title: "Enabling Human Control of Supernumerary Robotic Joints While Preserving Native Joint Function",
+    desc: "M. J. Rose, W. Flanagan, G. Chen, et al. · npj Robotics",
+  },
+];
 ---
 
-<BaseLayout title = "Publications" sideBarActiveItemID="publications">
-  <div>
-    <div class="text-3xl w-full font-bold mb-5">Selected Publications</div>
-  </div>
+<BaseLayout title="Publications" sideBarActiveItemID="publications">
+  <h1 class="mb-5 text-3xl font-bold">Publications</h1>
 
   <HorizontalCardList
-    title="Drag Coefficient Characterization of the Origami Magic Ball"
-    desc="Guanyu Chen et al. 2023, ASME International Design Engineering Technical Conferences and Computers and Information in Engineering Conference (IDETC/CIE 2023)"
-    pdf="/GCPage/DRAG_COEFFICIENT_CHARACTERIZATION_OF_THE_ORIGAMI_MAGIC_BALL.pdf"
+    title="A Self-Interactive Assist-as-Needed Control for Upper Limb Rehabilitation"
+    desc="G. Chen et al. · IEEE Transactions on Robotics · 2027"
+    pdf="/GCPage/A_Self-Interactive_Assist-as-Needed_Control_for_Upper_Limb_Rehabilitation.pdf"
+  />
+  <div class="divider my-0"></div>
+
+  <HorizontalCardList
+    title="Tunnel-Guided Assist-as-Needed Control for Hand Pre-Shaping: Development and Validation in Healthy Participants"
+    desc="M. Zhou, P. W. Ferguson, G. Chen, et al. · IEEE Transactions on Medical Robotics and Bionics · 2026"
+    pdf="/GCPage/Tunnel-Guided_Assist-as-Needed_Control_for_Hand_Pre-Shaping_Development_and_Validation_in_Healthy_Participants.pdf"
   />
   <div class="divider my-0"></div>
 
   <HorizontalCardList
     title="Kinematic Modeling and Formability Analysis of Revolved Bodies Formed by Origami Waterbomb Units Based on a Chain-Like Layer-Building Method"
-    desc="Guanyu Chen et al. 2024, Advanced Robotics"
+    desc="G. Chen et al. · Advanced Robotics · 2024"
     pdf="/GCPage/Kinematic_modeling_and_formability_analysis_of_revolved_bodies_formed_by_origami_waterbomb_units_based_on_a_chain-like_layer-building_method.pdf"
   />
+  <div class="divider my-0"></div>
 
- <div class="mt-5">
-  <div class="text-3xl w-full font-bold mb-5">Thesis and Dissertation</div>
-</div>
+  <HorizontalCardList
+    title="Drag Coefficient Characterization of the Origami Magic Ball"
+    desc="G. Chen et al. · ASME International Design Engineering Technical Conferences and Computers and Information in Engineering Conference (IDETC/CIE) · 2023"
+    pdf="/GCPage/DRAG_COEFFICIENT_CHARACTERIZATION_OF_THE_ORIGAMI_MAGIC_BALL.pdf"
+  />
+
+  <h2 class="mb-4 mt-8 text-2xl font-bold">Manuscripts Under Review</h2>
+  <ul class="divide-y divide-base-300">
+    {manuscripts.map((manuscript) => (
+      <li><HorizontalCardList {...manuscript} /></li>
+    ))}
+  </ul>
+
+  <h2 class="mb-4 mt-8 text-2xl font-bold">Patent</h2>
+  <HorizontalCardList
+    title="A Mechanical Structure Combining the Functions of Collision Prevention, Wave Elimination and Power Generation of Bridge Piers"
+    desc="Chinese patent ZL 201910620619.5 · 2020"
+  />
+
+  <h2 class="mb-4 mt-8 text-2xl font-bold">Ph.D. Prospectus</h2>
 
   <HorizontalCardList
     title="Augmentation of Human Upper-Limb Motion and Physical Human-Exoskeleton Interaction"
     desc="Guanyu Chen, Jacob Rosen. 2025, Ph.D. Prospectus for Oral Qualification"
     pdf="/GCPage/prospectus.pdf"
   />
-  
-
 </BaseLayout>

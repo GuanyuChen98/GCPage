@@ -7,26 +7,24 @@ import createSlug from "../lib/createSlug"
 const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const last_posts = posts.slice(0, 3);
+const hobbyImageClass = "aspect-[3/2] w-full max-w-full shrink-0 object-cover md:max-w-[16rem]";
+const hobbyImageSizes = "(min-width: 768px) 256px, calc(100vw - 5rem)";
 ---
 
 <BaseLayout sideBarActiveItemID="home">
   <div class="pb-12 mt-5">
-    <div class="text-xl py-1"></div>
-    <div class="text-5xl font-bold">I'm Guanyu Chen</div>
-    <div class="text-3xl py-3 font-bold">Ph.D. in Mechanical Engineering</div>
-    <div class="py-2">
-      <text class="text-lg">
-        My research interests lie in <b>control, human-robot interaction, 
-        upper-limb rehabilitation, and wearable robotics</b>. 
-        I am particularly motivated by problems at the intersection 
-        of robotics and human-centered applications, where theoretical 
-        rigor in control systems meets practical impact in rehabilitation 
-        and assistive technologies.
-      </text>
-    </div>
-    <div class="mt-8">
-      <a class="btn" href="https://www.linkedin.com/in/guanyu-garrett-chen-13599221b/" target="_blank"> Let's Connect!</a>
-      <a href="/GCPage/CV_GuanyuChen_f.pdf" target="_blank" class="btn btn-outline ml-5">
+    <h1 class="text-5xl font-bold">I'm Guanyu Chen</h1>
+    <p class="text-2xl py-3 font-bold">Ph.D. Candidate in Mechanical Engineering at UCLA</p>
+    <p class="py-2 text-lg">
+      I work with Professor Jacob Rosen in the UCLA Bionics Lab. My research focuses on safe,
+      adaptive control for upper-limb rehabilitation exoskeletons. I study how wearable robots
+      can provide assistance as needed while encouraging users to contribute their own effort.
+      My interests include physical human-robot interaction, compliant and adaptive control,
+      and learning-based control.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn" href="https://www.linkedin.com/in/guanyu-garrett-chen-13599221b/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/CV_GuanyuChen_f.pdf`} target="_blank" rel="noopener" class="btn btn-outline">
         Curriculum Vitae
       </a>
     </div>
@@ -37,30 +35,46 @@ const last_posts = posts.slice(0, 3);
   </div>
 
   <HorizontalCard
-    title="Embrace Nature"
-    img="/GCPage/nature.webp"
-    desc="To embrace nature is to wander in quiet woods, open skies, and along endless shores, where no noise disturbs the soul. It is to find harmony and inspiration in the gentle rhythm of the world and the soothing waves of the ocean."
-    url="#"
-  />
-  <div class="divider my-0"></div>
-  <HorizontalCard
     title="Training"
-    img="/GCPage/fight2.webp"
+    expandDialogId="training-details"
+    img="/GCPage/training-card-768.webp"
+    imageSrcSet="/GCPage/training-card-384.webp 384w, /GCPage/training-card-768.webp 768w"
+    imageSizes={hobbyImageSizes}
+    imageClass={hobbyImageClass}
     desc="Through martial arts, I explore discipline, focus, and the harmony of mind and body. Through fitness, I challenge my limits and find balance in the rhythm of effort and endurance."
     url="#"
   />
   <div class="divider my-0"></div>
   <HorizontalCard
+    title="Travel"
+    expandDialogId="travel-details"
+    img="/GCPage/travel-card-768.webp"
+    imageSrcSet="/GCPage/travel-card-384.webp 384w, /GCPage/travel-card-768.webp 768w"
+    imageSizes={hobbyImageSizes}
+    imageClass={hobbyImageClass}
+    desc="In unfamiliar places, I notice how much of what I call ordinary is simply what I have grown used to. I like returning home with a little more curiosity about the things I used to walk past."
+    url="#"
+  />
+  <div class="divider my-0"></div>
+  <HorizontalCard
     title="Music"
-    img="/GCPage/music.webp"
-    desc="I play the erhu, letting its strings tell quiet stories. I am inspired by symphonies and the gentle flow of light music."
+    expandDialogId="music-details"
+    img="/GCPage/music-erhu-piano-768.webp"
+    imageSrcSet="/GCPage/music-erhu-piano-384.webp 384w, /GCPage/music-erhu-piano-768.webp 768w"
+    imageSizes={hobbyImageSizes}
+    imageClass={hobbyImageClass}
+    desc="I play the erhu and piano. I enjoy listening to symphonies and quieter instrumental music."
     url="#"
   />
   <div class="divider my-0"></div>
   <HorizontalCard
     title="Painting"
-    img="/GCPage/painting.webp"
-    desc="On the rice paper, ink flows like water, and with each gentle brushstroke, mountains and birds quietly come to life. Every line is a whisper of the soul, every shade a tender passage of time."
+    expandDialogId="painting-details"
+    img="/GCPage/painting-ink-wash-768.webp"
+    imageSrcSet="/GCPage/painting-ink-wash-384.webp 384w, /GCPage/painting-ink-wash-768.webp 768w"
+    imageSizes={hobbyImageSizes}
+    imageClass={hobbyImageClass}
+    desc="I paint ink-wash landscapes. I like leaving space for mist and water to blur the line between ink and blank paper."
     url="#"
   />
 

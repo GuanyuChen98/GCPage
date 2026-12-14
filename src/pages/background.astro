@@ -21,16 +21,21 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
 
   <div class="time-line-container grid gap-4 mb-10">
     <TimeLineElement
-      title="B.E. in Mechanical Design, Manufacturing, and Automation"
-      subtitle="2016 to 2020 at Southwest Jiaotong University, Chengdu, China"
-    />
+      title="Ph.D. in Mechanical Engineering"
+      subtitle="University of California, Los Angeles · 2023 to expected 2027"
+    >
+      Focus in design, robotics, and manufacturing, with minors in system control and bionics.<br />
+      Advisor: Professor Jacob Rosen.
+    </TimeLineElement>
     <TimeLineElement
       title="M.S. in Mechanical Engineering and Applied Mechanics"
-      subtitle="2020 to 2022 at University of Pennsylvania, Philadelphia, USA"
-    />
+      subtitle="University of Pennsylvania · 2020 to 2022"
+    >
+      Specialization in mechatronics and robotic systems.
+    </TimeLineElement>
     <TimeLineElement
-      title="Ph.D. in Mechanical Engineering"
-      subtitle="2023 to 2027 at University of California, Los Angeles, USA"
+      title="B.E. in Mechanical Engineering and Automation"
+      subtitle="Southwest Jiaotong University · 2016 to 2020"
     />
   </div>
 
@@ -40,18 +45,43 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
 
   <div class="time-line-container mb-10">
     <TimeLineElement
+      title="Ph.D. Researcher in Rehabilitation Robotics"
+      subtitle="Bionics Lab, UCLA · 2023 to present"
+    >
+      I develop adaptive, assist-as-needed controllers for rehabilitation exoskeletons and study how to keep physical human-robot interaction safe. My work includes sharing effort across joints, estimating the minimum assistance a user needs, and enforcing geometric constraints during motion.
+    </TimeLineElement>
+
+    <TimeLineElement
+      title="Teaching Assistant"
+      subtitle="UCLA · 2026 to 2027"
+    >
+      Courses include Dynamics of Robotic Systems (graduate) and Rigid Body Dynamics (undergraduate). I lead discussion sessions and office hours on kinematics and dynamics and support assignments, projects, and examinations.
+    </TimeLineElement>
+
+    <TimeLineElement
+      title="Research Assistant, Origami Swimmer Project"
+      subtitle="GRASP Lab, University of Pennsylvania · 2021 to 2023"
+    >
+      I redesigned the actuation system and implemented control software for an origami swimmer. I used computer vision and experiments to study how shape and volume affect hydrodynamic drag and how fold patterns and actuation affect thrust.
+    </TimeLineElement>
+
+    <TimeLineElement
+      title="Technician Intern"
+      subtitle="Shenkun Electro-Hydraulic Control Technology, a CASC subsidiary · 2018"
+    >
+      I reviewed engineering drawings from multiple suppliers, modeled electromechanical and aerospace components in CAD, and prepared machining allowances for CNC fabrication.
+    </TimeLineElement>
+  </div>
+
+  <h2 class="mb-5 text-3xl font-bold">Earlier Experience</h2>
+
+  <div class="time-line-container mb-10">
+    <TimeLineElement
       title="Teaching Volunteer"
       subtitle="07/2017 at Meishan, Chengdu, China"
     >
       As part of a dedicated team, I traveled to a remote, underprivileged mountainous area of Meishan to teach left-behind children. Together, we guided them in music, art, mathematics, and volleyball, fostering curiosity, creativity, and confidence. Despite limited resources, witnessing their excitement, teamwork, and growth was deeply rewarding. This experience reinforced my belief in the power of collaboration and the impact of education.
     </TimeLineElement>
-
-    <!-- <TimeLineElement
-      title="Engineering Assistant and 3D Modeler"
-      subtitle="06/2018 at Sichuan Shenkun Electro-Hydraulic Control Technology Co., Ltd. (Subsidiary of CASC), Chengdu, China"
-    >
-      I inspected and verified the compatibility of engineering drawings for parts from different companies, completed modeling of components such as a steering engine shell and the air inlet of a specific aircraft type, and applied material allowances to raw parts according to engineering drawings before sending them into CNC processing.
-    </TimeLineElement> -->
 
     <TimeLineElement
       title="Teaching Volunteer"
@@ -74,19 +104,6 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
       I organized and led activities focused on mechanical innovation, coordinating events that encouraged hands-on exploration and creative problem-solving. As part of these initiatives, I delivered presentations and talks to engage participants, share insights, and inspire interest in engineering and design.
     </TimeLineElement>
 
-    <TimeLineElement
-      title="Research Assistant"
-      subtitle="From 2021 to 2023 at Sung Robotics Lab at University of Pennsylvania, Philadelphia, USA"
-    >
-      I conduct research on bio-inspired origami robots, focusing on their dynamic behaviors based on computer vision, the design of actuator mechanisms, and the development of origami patterns. My work explores how structural design and actuation strategies influence the robot's motion, flexibility, and overall performance.
-    </TimeLineElement>
-
-    <TimeLineElement
-      title="Ph.D. Candidate"
-      subtitle="From 2023 to 2027 at Bionics Lab at University of California, Los Angeles, USA"
-    >
-      My research focuses on designing control algorithms for exoskeletons to enhance user engagement during rehabilitation. I also investigate human-robot interaction, ensuring the interactions are stable and responsive, while optimizing the robot's assistance to support the user's motion and recovery process.
-    </TimeLineElement>
   </div>
 
   <!-- <div class="mb-5">
@@ -102,26 +119,16 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
     </li>
   </ul> -->
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Skills</div>
-  </div>
+  <h2 class="mb-5 text-3xl font-bold">Technical Skills</h2>
+  <ul class="mx-6 mb-10 list-disc space-y-2">
+    <li><strong>Programming</strong> · C++, Python, MATLAB/Simulink</li>
+    <li><strong>Engineering tools</strong> · SolidWorks, ANSYS, Abaqus, motion capture</li>
+    <li><strong>Fabrication</strong> · 3D printing, laser cutting</li>
+  </ul>
 
-  <ul class="list-disc md:columns-5 columns-2 mx-6">
-    <li>C/C++/C#</li>
-    <li>Solidworks</li>
-    <li>Python</li>
-    <li>Matlab/Simulink</li>
-    <li>Ansys</li>
-    <li>Abaqus</li>
-    <li>Labview</li>
-    <li>3d Printing</li>
-    <li>Laser Cutting</li>
-    <li>Motion Capture</li>
-    <li>Unity</li>
-    <!-- <li>Skill Name</li>
-    <li>Skill Name</li>
-    <li>Skill Name</li>
-    <li>Skill Name</li>
-    <li>Skill Name</li> -->
+  <h2 class="mb-5 text-3xl font-bold">Peer Review</h2>
+  <ul class="mx-6 list-disc space-y-2">
+    <li><strong>Journals</strong> · IEEE/ASME Transactions on Mechatronics, IEEE Transactions on Human-Machine Systems, IEEE Transactions on Medical Robotics and Bionics, and International Journal of Dynamics and Control.</li>
+    <li><strong>Conferences</strong> · IEEE International Conference on Robotics and Automation (ICRA), IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), and IEEE International Conference on Rehabilitation Robotics (ICORR).</li>
   </ul>
 </BaseLayout>
