@@ -36,7 +36,6 @@ pnpm run dev
 │   │   ├── cv/
 │   │   │   ├── TimeLine
 │   │   ├── BaseHead.astro
-│   │   ├── Card.astro
 │   │   ├── Footer.astro
 │   │   ├── Header.astro
 │   │   └── HorizontalCard.astro
@@ -67,7 +66,7 @@ pnpm run dev
 │   └── config.ts
 ├── public/
 │   ├── favicon.svg
-│   └── profile.webp
+│   ├── profile-sidebar-224.webp
 │   └── social_img.webp
 ├── astro.config.mjs
 ├── tailwind.config.cjs
@@ -122,7 +121,7 @@ The timeline components are used to confirm the CV.
 </div>
 ```
 
-#### Card & HorizontalCard
+#### HorizontalCard
 
 The cards are primarly used for the Project and the Blog components. They include a picture, a title, and a description. 
 
