@@ -16,14 +16,12 @@ const hobbyImageSizes = "(min-width: 768px) 256px, calc(100vw - 5rem)";
     <h1 class="text-5xl font-bold">I'm Guanyu Chen</h1>
     <p class="text-2xl py-3 font-bold">Ph.D. Candidate in Mechanical Engineering at UCLA</p>
     <p class="py-2 text-lg">
-      I work with Professor Jacob Rosen in the UCLA Bionics Lab. My research focuses on safe,
-      adaptive control for upper-limb rehabilitation exoskeletons. I study how wearable robots
-      can provide assistance as needed while encouraging users to contribute their own effort.
-      My interests include physical human-robot interaction, compliant and adaptive control,
-      and learning-based control.
+      My research interests center on the design and control of next-generation wearable exoskeletons for rehabilitation.
+      I’m interested in physical human–robot interaction and in compliant, adaptive, and learning-based control.
+      I also explore how to sense and decode physiological signals to estimate a user’s movement intent and effort.
     </p>
     <div class="mt-8 flex flex-wrap gap-3">
-      <a class="btn" href="https://www.linkedin.com/in/guanyu-garrett-chen-13599221b/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn linkedin-button" href="https://www.linkedin.com/in/guanyu-garrett-chen-13599221b/" target="_blank" rel="noopener">LinkedIn</a>
       <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/CV_GuanyuChen_f.pdf`} target="_blank" rel="noopener" class="btn btn-outline">
         Curriculum Vitae
       </a>
@@ -34,28 +32,6 @@ const hobbyImageSizes = "(min-width: 768px) 256px, calc(100vw - 5rem)";
     <div class="text-3xl w-full font-bold mb-2">My Hobbies</div>
   </div>
 
-  <HorizontalCard
-    title="Training"
-    expandDialogId="training-details"
-    img="/GCPage/training-card-768.webp"
-    imageSrcSet="/GCPage/training-card-384.webp 384w, /GCPage/training-card-768.webp 768w"
-    imageSizes={hobbyImageSizes}
-    imageClass={hobbyImageClass}
-    desc="Through martial arts, I explore discipline, focus, and the harmony of mind and body. Through fitness, I challenge my limits and find balance in the rhythm of effort and endurance."
-    url="#"
-  />
-  <div class="divider my-0"></div>
-  <HorizontalCard
-    title="Travel"
-    expandDialogId="travel-details"
-    img="/GCPage/travel-card-768.webp"
-    imageSrcSet="/GCPage/travel-card-384.webp 384w, /GCPage/travel-card-768.webp 768w"
-    imageSizes={hobbyImageSizes}
-    imageClass={hobbyImageClass}
-    desc="In unfamiliar places, I notice how much of what I call ordinary is simply what I have grown used to. I like returning home with a little more curiosity about the things I used to walk past."
-    url="#"
-  />
-  <div class="divider my-0"></div>
   <HorizontalCard
     title="Music"
     expandDialogId="music-details"
@@ -68,6 +44,17 @@ const hobbyImageSizes = "(min-width: 768px) 256px, calc(100vw - 5rem)";
   />
   <div class="divider my-0"></div>
   <HorizontalCard
+    title="Training"
+    expandDialogId="training-details"
+    img="/GCPage/training-card-768.webp"
+    imageSrcSet="/GCPage/training-card-384.webp 384w, /GCPage/training-card-768.webp 768w"
+    imageSizes={hobbyImageSizes}
+    imageClass={hobbyImageClass}
+    desc="Through martial arts, I explore discipline, focus, and the harmony of mind and body. Through fitness, I challenge my limits and find balance in the rhythm of effort and endurance."
+    url="#"
+  />
+  <div class="divider my-0"></div>
+  <HorizontalCard
     title="Painting"
     expandDialogId="painting-details"
     img="/GCPage/painting-ink-wash-768.webp"
@@ -75,6 +62,17 @@ const hobbyImageSizes = "(min-width: 768px) 256px, calc(100vw - 5rem)";
     imageSizes={hobbyImageSizes}
     imageClass={hobbyImageClass}
     desc="I paint ink-wash landscapes, leaving some of the paper bare so the white can become mist between the mountains and water."
+    url="#"
+  />
+  <div class="divider my-0"></div>
+  <HorizontalCard
+    title="Travel"
+    expandDialogId="travel-details"
+    img="/GCPage/travel-card-768.webp"
+    imageSrcSet="/GCPage/travel-card-384.webp 384w, /GCPage/travel-card-768.webp 768w"
+    imageSizes={hobbyImageSizes}
+    imageClass={hobbyImageClass}
+    desc="In unfamiliar places, I notice how much of what I call ordinary is simply what I have grown used to. I like returning home with a little more curiosity about the things I used to walk past."
     url="#"
   />
 
@@ -98,3 +96,16 @@ const hobbyImageSizes = "(min-width: 768px) 256px, calc(100vw - 5rem)";
     ))
   } -->
 </BaseLayout>
+
+<style>
+  .linkedin-button {
+    background-color: #0a66c2;
+    border-color: #0a66c2;
+    color: #fff;
+  }
+
+  .linkedin-button:hover {
+    background-color: #004182;
+    border-color: #004182;
+  }
+</style>
