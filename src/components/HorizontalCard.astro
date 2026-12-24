@@ -1,13 +1,17 @@
 ---
-const { title, img, desc, url, badge, tags, imageClass, imageSrcSet, imageSizes, expandDialogId, target = "_blank" } = Astro.props;
+const { title, img, desc, url, badge, tags, imageClass, imageSrcSet, imageSizes, expandDialogId, gallery, target = "_blank" } = Astro.props;
 import { Image } from "astro:assets";
 const tag_url = url ? url.split("/").slice(0, -1).join("/") + "/tag" : "";
 const hasUrl = url && url.trim() !== "" && url !== "#";
 const imageClasses = ["rounded-lg", imageClass ?? "max-w-full md:max-w-[13rem]"];
 const dialogId = hasUrl ? undefined : expandDialogId;
+const photos = dialogId && img && gallery?.length
+  ? [{ src: img, srcset: imageSrcSet, full: img, alt: title }, ...gallery]
+  : undefined;
 ---
 
 <div
+  data-card-gallery={photos && JSON.stringify(photos)}
   class="relative rounded-lg bg-base-100 hover:shadow-xl transition ease-in-out hover:scale-[102%]"
 >
   {hasUrl ? (
@@ -100,7 +104,22 @@ const dialogId = hasUrl ? undefined : expandDialogId;
         </form>
       </div>
       {img && (
-        <img src={img} alt={title} loading="lazy" class="mx-auto max-h-[60dvh] max-w-full rounded-lg object-contain" />
+        <img
+          src={img}
+          alt={title}
+          loading="lazy"
+          class:list={[
+            "mx-auto max-h-[60dvh] max-w-full rounded-lg object-contain",
+            photos && "h-[55dvh] w-full",
+          ]}
+        />
+      )}
+      {photos && (
+        <div class="flex items-center justify-center gap-4">
+          <button type="button" data-gallery-step="-1" aria-label="Previous photo" class="btn btn-circle text-xl">←</button>
+          <span data-gallery-count aria-live="polite" class="min-w-[4rem] text-center tabular-nums">1 / {photos.length}</span>
+          <button type="button" data-gallery-step="1" aria-label="Next photo" class="btn btn-circle text-xl">→</button>
+        </div>
       )}
       <p class="text-lg leading-relaxed sm:text-xl">{desc}</p>
     </div>
@@ -108,6 +127,88 @@ const dialogId = hasUrl ? undefined : expandDialogId;
 )}
 
 <script>
+  type GalleryPhoto = { src: string; srcset: string; full: string; alt: string };
+  const initializedGalleries = new WeakSet<HTMLElement>();
+
+  function initializeGalleries() {
+    for (const card of document.querySelectorAll<HTMLElement>("[data-card-gallery]")) {
+      const galleryData = card.dataset.cardGallery;
+      if (!galleryData || initializedGalleries.has(card)) continue;
+
+      const photos: GalleryPhoto[] = JSON.parse(galleryData);
+      const preview = card.querySelector("img");
+      const trigger = card.querySelector("[data-expand-card]");
+      const dialog = document.getElementById(trigger?.getAttribute("aria-controls") ?? "");
+      if (!preview || !trigger || !(dialog instanceof HTMLDialogElement)) continue;
+
+      const enlarged = dialog.querySelector("img");
+      const count = dialog.querySelector("[data-gallery-count]");
+      if (!enlarged || !count) continue;
+
+      initializedGalleries.add(card);
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let current = 0;
+      let timer: number;
+
+      function step(direction: number) {
+        current = (current + direction + photos.length) % photos.length;
+      }
+
+      const updatePreview = () => {
+        const photo = photos[current];
+        preview.srcset = photo.srcset;
+        preview.src = photo.src;
+        preview.alt = photo.alt;
+      };
+
+      const updateDialog = () => {
+        const photo = photos[current];
+        enlarged.src = photo.full;
+        enlarged.alt = photo.alt;
+        count.textContent = `${current + 1} / ${photos.length}`;
+      };
+
+      function startRotation() {
+        timer = window.setInterval(() => {
+          if (document.hidden || reducedMotion.matches) return;
+          step(1);
+          updatePreview();
+        }, 6000);
+      }
+
+      trigger.addEventListener("click", () => {
+        window.clearInterval(timer);
+        updateDialog();
+      });
+
+      dialog.addEventListener("close", () => {
+        updatePreview();
+        startRotation();
+      });
+
+      dialog.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const button = event.target.closest<HTMLButtonElement>("[data-gallery-step]");
+        if (!button) return;
+        step(Number(button.dataset.galleryStep));
+        updateDialog();
+      });
+
+      dialog.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        step(event.key === "ArrowLeft" ? -1 : 1);
+        updateDialog();
+      });
+
+      startRotation();
+      document.addEventListener("astro:before-swap", () => window.clearInterval(timer), { once: true });
+    }
+  }
+
+  initializeGalleries();
+  document.addEventListener("astro:page-load", initializeGalleries);
+
   document.addEventListener("click", (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;

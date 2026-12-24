@@ -9,6 +9,19 @@ const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueO
 const last_posts = posts.slice(0, 3);
 const hobbyImageClass = "aspect-[3/2] w-full max-w-full shrink-0 object-cover md:max-w-[16rem]";
 const hobbyImageSizes = "(min-width: 768px) 256px, calc(100vw - 5rem)";
+const travelPhotos = [
+  "Guanyu giving a thumbs-up in a courtyard lined with stone arches",
+  "Guanyu standing beside a fountain in front of a tiled-roof building",
+  "Guanyu standing in front of stone arches and a palm tree",
+].map((alt, index) => {
+  const base = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/travel-photo-${index + 1}`;
+  return {
+    src: `${base}-768.webp`,
+    srcset: `${base}-384.webp 384w, ${base}-768.webp 768w`,
+    full: `${base}-full.webp`,
+    alt,
+  };
+});
 ---
 
 <BaseLayout sideBarActiveItemID="home">
@@ -68,6 +81,7 @@ const hobbyImageSizes = "(min-width: 768px) 256px, calc(100vw - 5rem)";
   <HorizontalCard
     title="Travel"
     expandDialogId="travel-details"
+    gallery={travelPhotos}
     img="/GCPage/travel-card-768.webp"
     imageSrcSet="/GCPage/travel-card-384.webp 384w, /GCPage/travel-card-768.webp 768w"
     imageSizes={hobbyImageSizes}
