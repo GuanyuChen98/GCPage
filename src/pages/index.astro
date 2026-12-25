@@ -9,6 +9,7 @@ const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueO
 const last_posts = posts.slice(0, 3);
 const hobbyImageClass = "aspect-[3/2] w-full max-w-full shrink-0 object-cover md:max-w-[16rem]";
 const hobbyImageSizes = "(min-width: 768px) 256px, calc(100vw - 5rem)";
+const roboticsBanner = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/robotics-banner`;
 const travelPhotos = [
   "Guanyu giving a thumbs-up in a courtyard lined with stone arches",
   "Guanyu standing beside a fountain in front of a tiled-roof building",
@@ -28,6 +29,22 @@ const travelPhotos = [
   <div class="pb-12 mt-5">
     <h1 class="text-5xl font-bold">I'm Guanyu Chen</h1>
     <p class="text-2xl py-3 font-bold">Ph.D. Candidate in Mechanical Engineering at UCLA</p>
+    <div
+      class="research-banner my-4 w-full overflow-x-auto rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+      role="region"
+      aria-label="Robotics lab photo banner"
+      tabindex="0"
+    >
+      <img
+        src={`${roboticsBanner}-1108.webp`}
+        srcset={`${roboticsBanner}-1108.webp 1108w, ${roboticsBanner}-2216.webp 2216w`}
+        sizes="(max-width: 639px) 736px, (min-width: 1200px) 852px, calc(100vw - 3rem)"
+        width="1108"
+        height="240"
+        class="block h-auto w-full"
+        alt="Guanyu Chen demonstrating VR-guided robots and wearable exoskeletons in the lab, alongside views of the equipment"
+      />
+    </div>
     <p class="py-2 text-lg">
       My research interests center on the design and control of next-generation wearable exoskeletons for rehabilitation.
       I’m interested in physical human–robot interaction and in compliant, adaptive, and learning-based control.
@@ -112,6 +129,12 @@ const travelPhotos = [
 </BaseLayout>
 
 <style>
+  @media (max-width: 639px) {
+    .research-banner img {
+      min-width: 46rem;
+    }
+  }
+
   .linkedin-button {
     background-color: #0a66c2;
     border-color: #0a66c2;
