@@ -1,13 +1,15 @@
 ---
-const { title, img, desc, url, badge, tags, imageClass, imageSrcSet, imageSizes, expandDialogId, gallery, target = "_blank" } = Astro.props;
+const { title, img: cardImage, desc, url, badge, tags, imageClass, imageSrcSet: cardSrcSet, imageSizes, expandDialogId, gallery, target = "_blank" } = Astro.props;
 import { Image } from "astro:assets";
 const tag_url = url ? url.split("/").slice(0, -1).join("/") + "/tag" : "";
 const hasUrl = url && url.trim() !== "" && url !== "#";
 const imageClasses = ["rounded-lg", imageClass ?? "max-w-full md:max-w-[13rem]"];
 const dialogId = hasUrl ? undefined : expandDialogId;
-const photos = dialogId && img && gallery?.length
-  ? [{ src: img, srcset: imageSrcSet, full: img, alt: title }, ...gallery]
-  : undefined;
+const photos = dialogId && gallery?.length ? gallery : undefined;
+const cover = photos?.[0];
+const img = cover?.src ?? cardImage;
+const imageSrcSet = cover?.srcset ?? cardSrcSet;
+const imageAlt = cover?.alt ?? title;
 ---
 
 <div
@@ -25,7 +27,7 @@ const photos = dialogId && img && gallery?.length
             width={750}
             height={422}
             format="webp"
-            alt={title}
+            alt={imageAlt}
             class:list={imageClasses}
           />
         )}
@@ -56,7 +58,7 @@ const photos = dialogId && img && gallery?.length
           width={750}
           height={422}
           format="webp"
-          alt={title}
+          alt={imageAlt}
           class:list={imageClasses}
         />
       )}
@@ -105,8 +107,8 @@ const photos = dialogId && img && gallery?.length
       </div>
       {img && (
         <img
-          src={img}
-          alt={title}
+          src={cover?.full ?? img}
+          alt={imageAlt}
           loading="lazy"
           class:list={[
             "mx-auto max-h-[60dvh] max-w-full rounded-lg object-contain",

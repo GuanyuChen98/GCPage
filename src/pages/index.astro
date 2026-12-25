@@ -11,15 +11,18 @@ const hobbyImageClass = "aspect-[3/2] w-full max-w-full shrink-0 object-cover md
 const hobbyImageSizes = "(min-width: 768px) 256px, calc(100vw - 5rem)";
 const roboticsBanner = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/robotics-banner`;
 const travelPhotos = [
-  "Guanyu giving a thumbs-up in a courtyard lined with stone arches",
-  "Guanyu standing beside a fountain in front of a tiled-roof building",
-  "Guanyu standing in front of stone arches and a palm tree",
-].map((alt, index) => {
-  const base = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/travel-photo-${index + 1}`;
+  { name: "travel-photo-2", alt: "Guanyu standing beside a fountain in front of a tiled-roof building" },
+  { name: "travel-photo-1", alt: "Guanyu giving a thumbs-up in a courtyard lined with stone arches" },
+  { name: "travel-card", alt: "Guanyu standing on a lawn in front of a building entrance", fullWidth: "768" },
+  { name: "travel-photo-3", alt: "Guanyu standing in front of stone arches and a palm tree" },
+  { name: "travel-photo-4", alt: "Guanyu wearing pixelated sunglasses inside a shop" },
+  { name: "travel-photo-5", alt: "Guanyu sitting on a lawn facing a building with twin brick towers" },
+].map(({ name, alt, fullWidth = "full" }) => {
+  const base = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${name}`;
   return {
     src: `${base}-768.webp`,
     srcset: `${base}-384.webp 384w, ${base}-768.webp 768w`,
-    full: `${base}-full.webp`,
+    full: `${base}-${fullWidth}.webp`,
     alt,
   };
 });
@@ -99,8 +102,6 @@ const travelPhotos = [
     title="Travel"
     expandDialogId="travel-details"
     gallery={travelPhotos}
-    img="/GCPage/travel-card-768.webp"
-    imageSrcSet="/GCPage/travel-card-384.webp 384w, /GCPage/travel-card-768.webp 768w"
     imageSizes={hobbyImageSizes}
     imageClass={hobbyImageClass}
     desc="In unfamiliar places, I notice how much of what I call ordinary is simply what I have grown used to. I like returning home with a little more curiosity about the things I used to walk past."
